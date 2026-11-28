@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onde vai meu dinheiro</title>
+  <meta name="description" content="Anote ganhos e gastos e veja para onde vai o seu dinheiro.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='4' y='1' fill='%23257de0'/%3E%3Crect width='11' height='4' y='6' fill='%23f47230'/%3E%3Crect width='6' height='4' y='11' fill='%2300b894'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#14233b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Meu dinheiro">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="miolo">
+      <div class="barra">
+        <h1>Onde vai meu dinheiro</h1>
+        <nav class="meses" aria-label="Escolher mês">
+          <button type="button" id="mes-anterior" aria-label="Mês anterior">&#8249;</button>
+          <span id="mes-nome" aria-live="polite"></span>
+          <button type="button" id="mes-seguinte" aria-label="Próximo mês">&#8250;</button>
+        </nav>
+      </div>
+      <div id="resumo" class="resumo" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main class="miolo grade">
+    <p id="aviso" class="aviso" role="alert" hidden></p>
+
+    <aside class="lateral">
+      <section class="painel saldo">
+        <h2>Saldo hoje</h2>
+        <p id="saldo-valor" class="saldo-valor" aria-live="polite"></p>
+        <p id="saldo-ajuda" class="ajuda"></p>
+        <form id="saldo-form" novalidate>
+          <label for="saldo">Quanto você tem hoje?</label>
+          <div class="campo-valor">
+            <span aria-hidden="true">R$</span>
+            <input id="saldo" autocomplete="off" placeholder="0,00" aria-describedby="saldo-erro">
+          </div>
+          <p id="saldo-erro" class="erro" role="alert"></p>
+          <div class="acoes">
+            <button type="submit" class="principal">Salvar saldo</button>
+            <button type="button" id="saldo-cancelar">Cancelar</button>
+          </div>
+        </form>
+        <div class="acoes">
+          <button type="button" id="saldo-ajustar">Ajustar saldo</button>
+        </div>
+      </section>
+
+      <section class="painel novo">
+        <h2 id="form-titulo">Novo gasto</h2>
+        <form id="form" novalidate>
+          <fieldset class="tipos">
+            <legend>Tipo de lançamento</legend>
+            <label><input type="radio" name="tipo" value="gasto" checked><span>Gasto</span></label>
+            <label><input type="radio" name="tipo" value="ganho"><span>Ganho</span></label>
+          </fieldset>
+
+          <label for="valor">Valor</label>
+          <div class="campo-valor">
+            <span aria-hidden="true">R$</span>
+            <input id="valor" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="form-erro">
+          </div>
+
+          <label for="descricao">Descrição (opcional)</label>
+          <input id="descricao" maxlength="120" autocomplete="off">
+
+          <div id="sugestao" class="sugestao" hidden>
+            <p id="sugestao-texto" role="status"></p>
+            <div>
+              <button type="button" id="sugestao-sim">Sim</button>
+              <button type="button" id="sugestao-nao">Não</button>
+            </div>
+          </div>
+
+          <label for="categoria">Categoria</label>
+          <select id="categoria"></select>
+
+          <label for="data">Data</label>
+          <input id="data" type="date" min="1900-01-01">
+
+          <p id="form-erro" class="erro" role="alert"></p>
+
+          <div class="acoes">
+            <button type="submit" id="salvar" class="principal">Adicionar gasto</button>
+            <button type="button" id="cancelar" hidden>Cancelar</button>
+          </div>
+          <p id="form-status" class="confirmacao" role="status"></p>
+        </form>
+      </section>
+
+      <section id="palavras-painel" class="painel" hidden>
+        <details>
+          <summary id="palavras-total"></summary>
+          <ul id="palavras" class="palavras"></ul>
+        </details>
+      </section>
+
+      <section class="painel backup">
+        <h2>Backup</h2>
+        <p>Seus dados ficam só neste navegador. Guarde uma cópia de vez em quando.</p>
+        <div class="acoes">
+          <button type="button" id="exportar">Baixar backup</button>
+          <button type="button" id="importar">Restaurar backup</button>
+          <input type="file" id="arquivo" accept=".json,application/json" hidden>
+        </div>
+        <p id="backup-status" role="status"></p>
+      </section>
+    </aside>
+
+    <div class="conteudo">
+      <section class="painel destino">
+        <h2>Para onde foi</h2>
+        <ol id="grafico" class="grafico"></ol>
+        <p id="grafico-vazio" class="vazio"></p>
+      </section>
+
+      <section class="painel lancamentos">
+        <div class="lista-topo">
+          <h2 id="lista-titulo">Lançamentos</h2>
+          <button type="button" id="limpar-filtro" class="link" hidden>Mostrar todos</button>
+        </div>
+        <ul id="lista" class="lista"></ul>
+        <p id="lista-vazia" class="vazio"></p>
+      </section>
+    </div>
+  </main>
+
+  <noscript><p class="miolo aviso">Ative o JavaScript para usar o aplicativo.</p></noscript>
+
+  <script src="lib.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
