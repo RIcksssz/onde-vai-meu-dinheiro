@@ -2,6 +2,8 @@
 
 Anote ganhos e gastos, acompanhe seu saldo e veja, por categoria, para onde vai o seu dinheiro.
 
+**Abrir o aplicativo:** https://ricksssz.github.io/onde-vai-meu-dinheiro/
+
 ## Instalar no celular
 
 Abra o endereço publicado no celular e adicione à tela inicial:
